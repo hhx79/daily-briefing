@@ -1,0 +1,51 @@
+{
+  "channel": "smtp",
+  "schedule": {
+    "enabled": false,
+    "wake_time": "06:35",
+    "production_time": "06:40",
+    "delivery_time": "07:30",
+    "retry_until": "10:00",
+    "weekdays": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ]
+  },
+  "delivery": {
+    "subject_template": "今日邸报｜{date}",
+    "acceptance_subject_template": "今日邸报实机验收｜{date}",
+    "notice_subject_template": "今日邸报运行异常｜{date}",
+    "recipient_mode": "static",
+    "test_mode": true,
+    "power_action": "disabled"
+  },
+  "alerts": {
+    "webhook_url": ""
+  },
+  "smtp": {
+    "provider": "SMTP",
+    "host": "smtp.example.com",
+    "port": 465,
+    "security": "ssl",
+    "sender_email": "sender@example.com",
+    "from_name": "今日邸报",
+    "recipient_emails": [
+      "subscriber@example.com"
+    ],
+    "dpapi_dir": "DailyBriefingData",
+    "dpapi_file": "smtp_auth_code.dpapi",
+    "dpapi_entropy": "DailyBriefing.SMTP.v1",
+    "require_rotation_metadata": true
+  },
+  "retention": {
+    "public_evidence_days": 7,
+    "redacted_logs_days": 30,
+    "dedupe_days": 30,
+    "body_cleanup": "older_than_current_issue_after_all_accepted"
+  }
+}

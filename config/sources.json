@@ -1,0 +1,346 @@
+{
+  "powershell": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "fetch_backend": "auto",
+  "request_timeout_seconds": 20,
+  "max_response_bytes": 4000000,
+  "max_image_bytes": 1800000,
+  "allowed_image_hosts": [
+    "assets.new.siemens.com",
+    "blog.google",
+    "blogs.nvidia.com",
+    "cdn-uploads.huggingface.co",
+    "deepmind.google",
+    "developer-blogs.nvidia.com",
+    "developer.nvidia.com",
+    "huggingface.co",
+    "images.ctfassets.net",
+    "lh3.googleusercontent.com",
+    "magazine.sebastianraschka.com",
+    "new.siemens.com",
+    "nvidianews.nvidia.com",
+    "openai.com",
+    "press.siemens.com",
+    "research.google",
+    "sebastianraschka.com",
+    "simonwillison.net",
+    "spectrum.ieee.org",
+    "storage.googleapis.com",
+    "substack-post-media.s3.amazonaws.com",
+    "substackcdn.com",
+    "www.gov.cn",
+    "www.miit.gov.cn",
+    "www.ndrc.gov.cn",
+    "www.nvidia.com",
+    "www.pbc.gov.cn",
+    "www.siemens.com",
+    "www.stats.gov.cn"
+  ],
+  "allowed_hosts": [
+    "api.open-meteo.com",
+    "arxiv.org",
+    "blog.google",
+    "blogs.nvidia.com",
+    "cleantechnica.com",
+    "deepmind.google",
+    "developer.nvidia.com",
+    "global.abb",
+    "www.cma.gov.cn",
+    "huggingface.co",
+    "karpathy.github.io",
+    "magazine.sebastianraschka.com",
+    "new.siemens.com",
+    "nvidianews.nvidia.com",
+    "openai.com",
+    "press.siemens.com",
+    "research.google",
+    "rss.arxiv.org",
+    "sebastianraschka.com",
+    "semiengineering.com",
+    "simonwillison.net",
+    "spectrum.ieee.org",
+    "www.abb.com",
+    "www.bis.org",
+    "www.federalreserve.gov",
+    "www.gov.cn",
+    "www.miit.gov.cn",
+    "www.nature.com",
+    "www.ndrc.gov.cn",
+    "www.nvidia.com",
+    "www.pbc.gov.cn",
+    "www.siemens.com",
+    "www.stats.gov.cn"
+  ],
+  "indices": [
+    {
+      "id": "openai",
+      "tags": [
+        "ai",
+        "work"
+      ],
+      "primary_identity": "OpenAI",
+      "publisher_timezone": "-08:00",
+      "url": "https://openai.com/news/rss.xml"
+    },
+    {
+      "id": "google",
+      "tags": [
+        "ai",
+        "work"
+      ],
+      "primary_identity": "Google",
+      "publisher_timezone": "-08:00",
+      "url": "https://blog.google/technology/ai/rss/"
+    },
+    {
+      "id": "deepmind",
+      "tags": [
+        "ai",
+        "robotics"
+      ],
+      "primary_identity": "Google DeepMind",
+      "publisher_timezone": "+00:00",
+      "url": "https://deepmind.google/blog/rss.xml"
+    },
+    {
+      "id": "nvidia_dev",
+      "tags": [
+        "ai",
+        "mechanical",
+        "robotics"
+      ],
+      "primary_identity": "NVIDIA",
+      "publisher_timezone": "-08:00",
+      "url": "https://developer.nvidia.com/blog/feed/"
+    },
+    {
+      "id": "nvidia",
+      "tags": [
+        "ai",
+        "mechanical",
+        "robotics"
+      ],
+      "primary_identity": "NVIDIA",
+      "publisher_timezone": "-08:00",
+      "url": "https://nvidianews.nvidia.com/news"
+    },
+    {
+      "id": "arxiv_robotics",
+      "tags": [
+        "robotics",
+        "ai"
+      ],
+      "primary_identity": "arXiv cs.RO",
+      "publisher_timezone": "-05:00",
+      "url": "https://rss.arxiv.org/rss/cs.RO"
+    },
+    {
+      "id": "ieee_robotics",
+      "tags": [
+        "robotics",
+        "mechanical"
+      ],
+      "primary_identity": "IEEE Spectrum",
+      "publisher_timezone": "-05:00",
+      "url": "https://spectrum.ieee.org/feeds/topic/robotics.rss"
+    },
+    {
+      "id": "stats",
+      "tags": [
+        "macro"
+      ],
+      "primary_identity": "国家统计局",
+      "publisher_timezone": "+08:00",
+      "url": "https://www.stats.gov.cn/sj/zxfb/"
+    },
+    {
+      "id": "gov",
+      "tags": [
+        "macro",
+        "work"
+      ],
+      "primary_identity": "中国政府网",
+      "publisher_timezone": "+08:00",
+      "url": "https://www.gov.cn/zhengce/zuixin/ZUIXINZHENGCE.json"
+    },
+    {
+      "id": "ndrc",
+      "tags": [
+        "macro",
+        "mechanical",
+        "work"
+      ],
+      "primary_identity": "国家发展改革委",
+      "publisher_timezone": "+08:00",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/"
+    },
+    {
+      "id": "miit",
+      "tags": [
+        "mechanical",
+        "macro",
+        "work",
+        "robotics"
+      ],
+      "primary_identity": "工业和信息化部",
+      "publisher_timezone": "+08:00",
+      "url": "https://www.miit.gov.cn/"
+    },
+    {
+      "id": "pbc",
+      "tags": [
+        "macro"
+      ],
+      "primary_identity": "中国人民银行",
+      "publisher_timezone": "+08:00",
+      "url": "https://www.pbc.gov.cn/"
+    },
+    {
+      "id": "siemens",
+      "tags": [
+        "mechanical",
+        "robotics"
+      ],
+      "primary_identity": "Siemens",
+      "publisher_timezone": "+01:00",
+      "url": "https://press.siemens.com/global/en/press-search"
+    },
+    {
+      "id": "simon",
+      "tags": [
+        "sharing"
+      ],
+      "primary_identity": "Simon Willison",
+      "publisher_timezone": "+00:00",
+      "url": "https://simonwillison.net/atom/everything/"
+    },
+    {
+      "id": "karpathy",
+      "tags": [
+        "sharing"
+      ],
+      "primary_identity": "Andrej Karpathy",
+      "publisher_timezone": "-08:00",
+      "url": "https://karpathy.github.io/feed.xml"
+    },
+    {
+      "id": "raschka",
+      "tags": [
+        "sharing"
+      ],
+      "primary_identity": "Sebastian Raschka",
+      "publisher_timezone": "-05:00",
+      "url": "https://magazine.sebastianraschka.com/feed"
+    },
+    {
+      "id": "huggingface",
+      "tags": [
+        "ai",
+        "sharing",
+        "robotics"
+      ],
+      "primary_identity": "Hugging Face",
+      "publisher_timezone": "+00:00",
+      "url": "https://huggingface.co/blog/feed.xml"
+    },
+    {
+      "id": "ieee_semi",
+      "tags": [
+        "semi"
+      ],
+      "primary_identity": "IEEE Spectrum Semiconductors",
+      "publisher_timezone": "-05:00",
+      "url": "https://spectrum.ieee.org/feeds/topic/semiconductors.rss",
+      "enabled": false
+    },
+    {
+      "id": "semi_eng",
+      "tags": [
+        "semi"
+      ],
+      "primary_identity": "Semiconductor Engineering",
+      "publisher_timezone": "-08:00",
+      "url": "https://semiengineering.com/feed/",
+      "enabled": false
+    },
+    {
+      "id": "ieee_energy",
+      "tags": [
+        "energy"
+      ],
+      "primary_identity": "IEEE Spectrum Energy",
+      "publisher_timezone": "-05:00",
+      "url": "https://spectrum.ieee.org/feeds/topic/energy.rss",
+      "enabled": false
+    },
+    {
+      "id": "cleantechnica",
+      "tags": [
+        "energy"
+      ],
+      "primary_identity": "CleanTechnica",
+      "publisher_timezone": "-05:00",
+      "url": "https://cleantechnica.com/feed/",
+      "enabled": false
+    },
+    {
+      "id": "nature_bio",
+      "tags": [
+        "bio"
+      ],
+      "primary_identity": "Nature",
+      "publisher_timezone": "+00:00",
+      "url": "https://www.nature.com/nature.rss",
+      "enabled": false
+    },
+    {
+      "id": "arxiv_qbio",
+      "tags": [
+        "bio"
+      ],
+      "primary_identity": "arXiv q-bio",
+      "publisher_timezone": "-05:00",
+      "url": "https://rss.arxiv.org/rss/q-bio",
+      "enabled": false
+    },
+    {
+      "id": "fed_press",
+      "tags": [
+        "business",
+        "macro"
+      ],
+      "primary_identity": "Federal Reserve",
+      "publisher_timezone": "-05:00",
+      "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "enabled": false
+    },
+    {
+      "id": "bis_press",
+      "tags": [
+        "business",
+        "macro"
+      ],
+      "primary_identity": "Bank for International Settlements",
+      "publisher_timezone": "+01:00",
+      "url": "https://www.bis.org/doclist/all_pressrels.rss",
+      "enabled": false
+    },
+    {
+      "id": "weather",
+      "tags": [
+        "weather"
+      ],
+      "primary_identity": "Open-Meteo",
+      "publisher_timezone": "+08:00",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=39.9042&longitude=116.4074&daily=temperature_2m_max,temperature_2m_min&hourly=temperature_2m,apparent_temperature,precipitation_probability,wind_speed_10m,wind_direction_10m,visibility&timezone=Asia%2FShanghai&forecast_days=1"
+    },
+    {
+      "id": "weather_official",
+      "tags": [
+        "weather"
+      ],
+      "primary_identity": "中国气象局",
+      "publisher_timezone": "+08:00",
+      "url": "https://www.cma.gov.cn/"
+    }
+  ]
+}

@@ -1,0 +1,737 @@
+/* ==========================================================================
+   《今日邸报》 (Daily Briefing) v5.0 — Design System Tokens
+   Aesthetic: International Financial Magazine & Institutional Research Console
+   Architecture: 3-Layer CSS Custom Properties (Primitive -> Semantic -> Component)
+   Themes: Light Editorial (default :root) | Dark Command ([data-theme="dark"])
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   LAYER 1: PRIMITIVE TOKENS (Raw Palette, Scale, Typography, Motion, Z-Index)
+   Never reference raw hex values inside UI components; consume Layer 2 or 3.
+   -------------------------------------------------------------------------- */
+:root {
+  /* Neutral Paper & Ink Scale (Cool Alabaster -> Obsidian) */
+  --p-white: #FFFFFF;
+  --p-alabaster-50: #FAFBFD;
+  --p-alabaster-100: #F8F9FB;
+  --p-alabaster-200: #F5F6F8;
+  --p-alabaster-300: #EEF1F6;
+  --p-rule-200: #E2E6EC;
+  --p-rule-300: #CBD3DF;
+  --p-slate-400: #8E9EB3;
+  --p-slate-500: #5A687A;
+  --p-slate-600: #475569;
+  --p-slate-700: #334155;
+  --p-ink-900: #0F1722;
+
+  /* Dark Command Midnight Indigo Scale */
+  --p-midnight-950: #0B121E;
+  --p-midnight-900: #0D1624;
+  --p-midnight-850: #0E1726;
+  --p-midnight-800: #111B2B;
+  --p-midnight-750: #162235;
+  --p-midnight-700: #1C2A40;
+  --p-midnight-600: #223149;
+  --p-midnight-500: #314563;
+  --p-ivory-100: #EDF1F7;
+  --p-ivory-200: #C6D1E0;
+
+  /* Brand Deep Indigo Navy Scale */
+  --p-indigo-950: #0C192A;
+  --p-indigo-900: #12243B;
+  --p-indigo-800: #1B3556;
+  --p-indigo-700: #264770;
+  --p-indigo-100: #E9EFF7;
+  --p-indigo-50: #F2F5F9;
+
+  /* Brand Burnished Champagne Gold Scale */
+  --p-gold-800: #6E4C1B;
+  --p-gold-700: #8A6225;
+  --p-gold-600: #B88A44;
+  --p-gold-500: #C59B5F;
+  --p-gold-400: #D4AF6A;
+  --p-gold-300: #E2C48A;
+  --p-gold-200: #EBD8B5;
+  --p-gold-50: #FAF6EE;
+
+  /* Institutional Semantic Status Primitives */
+  --p-emerald-700: #146C43;
+  --p-emerald-600: #198754;
+  --p-emerald-400: #4FD194;
+  --p-emerald-200: #B9E2CC;
+  --p-emerald-50: #ECF7F1;
+
+  --p-ochre-700: #945D0E;
+  --p-ochre-400: #EAB354;
+  --p-ochre-200: #EBD3A7;
+  --p-ochre-50: #FDF6E9;
+
+  --p-crimson-700: #B4232C;
+  --p-crimson-600: #991B24;
+  --p-crimson-400: #F07178;
+  --p-crimson-200: #EFC2C5;
+  --p-crimson-50: #FDF0F1;
+
+  --p-teal-800: #114855;
+  --p-teal-700: #165B6B;
+  --p-teal-400: #5EC2D6;
+  --p-teal-200: #BDDCE3;
+  --p-teal-50: #EDF6F8;
+
+  /* Typography Primitives */
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Fixed Institutional Type Scale (Operate Mode — Crisp, Tight Ratio ~1.15) */
+  --text-2xs: 0.6875rem; /* 11px — uppercase micro metadata, telemetry labels */
+  --text-xs: 0.75rem;    /* 12px — table headers, badges, helper captions */
+  --text-sm: 0.8125rem;  /* 13px — compact controls, table cells, secondary labels */
+  --text-base: 0.875rem; /* 14px — primary console body & form inputs */
+  --text-md: 0.9375rem;  /* 15px — card subtitles, emphasized body */
+  --text-lg: 1.0625rem;  /* 17px — card section headings */
+  --text-xl: 1.25rem;    /* 20px — workspace header / masthead display */
+  --text-2xl: 1.5rem;    /* 24px — KPI primary tabular values */
+  --text-3xl: 1.875rem;  /* 30px — editorial display masthead */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-tight: 1.25;
+  --leading-snug: 1.4;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.72;
+
+  --tracking-tight: -0.015em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.04em;
+  --tracking-editorial: 0.08em;
+  --tracking-caps: 0.12em;
+
+  /* Spacing Scale (4px Architectural Grid) */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Structural Geometry & Crisp Editorial Radii */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  --sidebar-width: 244px;
+  --topbar-height: 54px;
+  --workspace-max-width: 1240px;
+
+  /* Motion Primitives (Purposeful State Transitions Only) */
+  --duration-fast: 140ms;
+  --duration-base: 180ms;
+  --duration-drawer: 220ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Elevation & Layering Stack */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-topbar: 40;
+  --z-sidebar: 50;
+  --z-scrim: 80;
+  --z-drawer: 90;
+  --z-toast: 120;
+}
+
+/* --------------------------------------------------------------------------
+   LAYER 2: SEMANTIC TOKENS — LIGHT EDITORIAL THEME (Default)
+   High-contrast crisp white paper cards on cool alabaster canvas,
+   obsidian ink, deep indigo navy, burnished champagne gold hairlines.
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg-canvas: var(--p-alabaster-200);
+  --bg-surface: var(--p-white);
+  --bg-surface-subtle: var(--p-alabaster-100);
+  --bg-surface-elevated: var(--p-white);
+  --bg-surface-recessed: var(--p-alabaster-300);
+  --bg-surface-hover: var(--p-alabaster-100);
+  --bg-surface-active: var(--p-indigo-50);
+  --bg-scrim: rgba(15, 23, 34, 0.46);
+
+  /* Ink / Text */
+  --text-primary: var(--p-ink-900);
+  --text-secondary: var(--p-slate-700);
+  --text-muted: var(--p-slate-500);
+  --text-subtle: var(--p-slate-600);
+  --text-inverse: var(--p-white);
+  --text-on-brand: var(--p-white);
+  --text-on-gold: var(--p-ink-900);
+  --text-gold: var(--p-gold-700); /* 5.4:1 contrast on #FFFFFF (WCAG AA) */
+  --text-link: var(--p-indigo-800);
+  --text-link-hover: var(--p-indigo-900);
+
+  /* Brand & Editorial Accents */
+  --brand-primary: var(--p-indigo-900);
+  --brand-primary-hover: var(--p-indigo-800);
+  --brand-primary-active: var(--p-indigo-950);
+  --brand-primary-tint: var(--p-indigo-50);
+  --brand-primary-border: #C8D4E5;
+
+  --brand-gold: var(--p-gold-600);
+  --brand-gold-hairline: var(--p-gold-500);
+  --brand-gold-tint: var(--p-gold-50);
+  --brand-gold-border: var(--p-gold-200);
+
+  /* Structural Borders & Editorial Rules */
+  --border-subtle: var(--p-alabaster-300);
+  --border-default: var(--p-rule-200);
+  --border-strong: var(--p-rule-300);
+  --border-focus: var(--p-indigo-800);
+  --rule-editorial: var(--p-indigo-900);
+
+  /* Semantic Status Tokens */
+  --status-ok-fg: var(--p-emerald-700);
+  --status-ok-bg: var(--p-emerald-50);
+  --status-ok-border: var(--p-emerald-200);
+  --status-ok-dot: var(--p-emerald-600);
+
+  --status-warn-fg: var(--p-ochre-700);
+  --status-warn-bg: var(--p-ochre-50);
+  --status-warn-border: var(--p-ochre-200);
+  --status-warn-dot: var(--p-gold-600);
+
+  --status-err-fg: var(--p-crimson-700);
+  --status-err-bg: var(--p-crimson-50);
+  --status-err-border: var(--p-crimson-200);
+  --status-err-dot: var(--p-crimson-700);
+
+  --status-info-fg: var(--p-teal-700);
+  --status-info-bg: var(--p-teal-50);
+  --status-info-border: var(--p-teal-200);
+  --status-info-dot: var(--p-teal-700);
+
+  /* Architectural Shadows & Focus */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 34, 0.04);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 34, 0.05), 0 1px 2px rgba(15, 23, 34, 0.03);
+  --shadow-md: 0 6px 20px rgba(15, 23, 34, 0.08), 0 2px 6px rgba(15, 23, 34, 0.04);
+  --shadow-drawer: 8px 0 28px rgba(15, 23, 34, 0.14);
+  --focus-ring: 0 0 0 2px var(--p-white), 0 0 0 4px var(--p-indigo-800);
+
+  /* Browser Surfaces */
+  --selection-bg: rgba(18, 36, 59, 0.14);
+  --selection-fg: var(--p-ink-900);
+  --scrollbar-track: var(--p-alabaster-200);
+  --scrollbar-thumb: var(--p-rule-300);
+  --scrollbar-thumb-hover: var(--p-slate-400);
+
+  /* Layer 3: Component Tokens — Light Editorial */
+  /* Sidebar */
+  --sidebar-bg: var(--p-white);
+  --sidebar-border: var(--border-default);
+  --sidebar-masthead-bg: var(--p-indigo-900);
+  --sidebar-masthead-text: var(--p-white);
+  --sidebar-masthead-sub: #B8C6D8;
+  --sidebar-masthead-rule: var(--p-gold-600);
+  --sidebar-item-text: var(--text-secondary);
+  --sidebar-item-icon: var(--text-muted);
+  --sidebar-item-bg-hover: var(--p-alabaster-100);
+  --sidebar-item-bg-active: var(--p-indigo-50);
+  --sidebar-item-text-active: var(--p-indigo-900);
+  --sidebar-item-icon-active: var(--p-indigo-900);
+  --sidebar-item-accent: var(--p-gold-600);
+  --sidebar-widget-bg: var(--p-alabaster-100);
+  --sidebar-widget-border: var(--border-default);
+  --sidebar-footer-bg: var(--p-alabaster-50);
+  --sidebar-badge-bg: var(--p-alabaster-300);
+  --sidebar-badge-text: var(--p-slate-700);
+  --sidebar-switch-bg: var(--p-alabaster-300);
+  --sidebar-switch-active-bg: var(--p-white);
+  --sidebar-switch-active-text: var(--p-ink-900);
+
+  /* Topbar */
+  --topbar-bg: rgba(255, 255, 255, 0.96);
+  --topbar-border: var(--border-default);
+  --topbar-text: var(--text-primary);
+  --topbar-shadow: 0 1px 0 var(--border-default);
+
+  /* Cards & KPI Tiles */
+  --card-bg: var(--bg-surface);
+  --card-border: var(--border-default);
+  --card-radius: var(--radius-md);
+  --card-padding: 20px 22px;
+  --card-shadow: var(--shadow-xs);
+  --card-header-border: var(--border-subtle);
+
+  --kpi-bg: var(--bg-surface);
+  --kpi-border: var(--border-default);
+  --kpi-top-rule: var(--p-indigo-900);
+  --kpi-accent-rule: var(--p-gold-600);
+  --kpi-val-color: var(--text-primary);
+  --kpi-label-color: var(--text-muted);
+
+  /* Buttons */
+  --btn-radius: var(--radius-sm);
+  --btn-height: 36px;
+  --btn-height-sm: 28px;
+
+  --btn-default-bg: var(--p-white);
+  --btn-default-bg-hover: var(--p-alabaster-100);
+  --btn-default-bg-active: var(--p-alabaster-300);
+  --btn-default-border: var(--border-strong);
+  --btn-default-text: var(--text-primary);
+
+  --btn-primary-bg: var(--p-indigo-900);
+  --btn-primary-bg-hover: var(--p-indigo-800);
+  --btn-primary-bg-active: var(--p-indigo-950);
+  --btn-primary-border: var(--p-indigo-900);
+  --btn-primary-text: var(--p-white);
+
+  --btn-secondary-bg: var(--p-teal-700);
+  --btn-secondary-bg-hover: var(--p-teal-800);
+  --btn-secondary-border: var(--p-teal-700);
+  --btn-secondary-text: var(--p-white);
+
+  --btn-gold-bg: var(--p-gold-50);
+  --btn-gold-bg-hover: #F3EAD9;
+  --btn-gold-border: var(--p-gold-500);
+  --btn-gold-text: var(--p-gold-800);
+
+  --btn-danger-bg: var(--p-white);
+  --btn-danger-bg-hover: var(--p-crimson-50);
+  --btn-danger-border: var(--p-crimson-200);
+  --btn-danger-text: var(--p-crimson-700);
+
+  /* Tables */
+  --table-header-bg: var(--p-alabaster-100);
+  --table-header-text: var(--text-muted);
+  --table-border: var(--border-subtle);
+  --table-border-header: var(--border-default);
+  --table-row-hover: var(--p-alabaster-50);
+  --table-row-selected: var(--p-indigo-50);
+  --table-cell-py: 10px;
+  --table-cell-px: 12px;
+
+  /* Pills & Tags */
+  --pill-radius: var(--radius-full);
+  --pill-bg: var(--p-alabaster-100);
+  --pill-border: var(--border-default);
+  --pill-text: var(--text-secondary);
+
+  --tag-radius: var(--radius-xs);
+  --tag-bg: var(--p-indigo-50);
+  --tag-border: var(--brand-primary-border);
+  --tag-text: var(--p-indigo-900);
+
+  /* Inputs & Form Controls */
+  --input-bg: var(--p-white);
+  --input-bg-disabled: var(--p-alabaster-200);
+  --input-border: var(--border-strong);
+  --input-border-hover: #9FAEC2;
+  --input-border-focus: var(--p-indigo-800);
+  --input-text: var(--text-primary);
+  --input-placeholder: #7A8798;
+  --input-radius: var(--radius-sm);
+  --input-height: 36px;
+
+  --chip-bg: var(--p-white);
+  --chip-border: var(--border-strong);
+  --chip-text: var(--text-secondary);
+  --chip-active-bg: var(--p-indigo-50);
+  --chip-active-border: var(--p-indigo-900);
+  --chip-active-text: var(--p-indigo-900);
+
+  /* Email Preview Stage */
+  --preview-mat-bg: #ECEFF4;
+  --preview-frame-bg: var(--p-white);
+  --preview-frame-border: var(--border-strong);
+  --preview-frame-shadow: var(--shadow-sm);
+  --preview-frame-height: 760px;
+
+  /* Drawers, Banners, Toast & Log Terminal */
+  --drawer-bg: var(--p-alabaster-50);
+  --drawer-border: var(--p-indigo-900);
+  --drawer-accent: var(--p-gold-600);
+  --drawer-shadow: var(--shadow-md);
+
+  --banner-running-bg: var(--p-indigo-50);
+  --banner-running-border: var(--brand-primary-border);
+  --banner-running-text: var(--p-indigo-900);
+
+  --toast-bg: var(--p-indigo-900);
+  --toast-border: var(--p-gold-600);
+  --toast-text: var(--p-white);
+
+  --log-bg: var(--p-midnight-950);
+  --log-border: var(--p-midnight-600);
+  --log-text: #D3DFEE;
+}
+
+/* --------------------------------------------------------------------------
+   LAYER 2 & 3 OVERRIDES: DARK COMMAND THEME ([data-theme="dark"])
+   Deep midnight indigo canvas (#0B121E), elevated slate-indigo surfaces
+   (#111B2B / #162235), crisp ivory text (#EDF1F7), warm champagne gold (#D4AF6A).
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-canvas: var(--p-midnight-950);
+  --bg-surface: var(--p-midnight-800);
+  --bg-surface-subtle: var(--p-midnight-850);
+  --bg-surface-elevated: var(--p-midnight-750);
+  --bg-surface-recessed: var(--p-midnight-900);
+  --bg-surface-hover: var(--p-midnight-750);
+  --bg-surface-active: var(--p-midnight-700);
+  --bg-scrim: rgba(4, 8, 15, 0.72);
+
+  /* Ink / Text */
+  --text-primary: var(--p-ivory-100);
+  --text-secondary: var(--p-ivory-200);
+  --text-muted: var(--p-slate-400);
+  --text-subtle: #A5B4C7;
+  --text-inverse: var(--p-midnight-950);
+  --text-on-brand: var(--p-midnight-950);
+  --text-on-gold: var(--p-midnight-950);
+  --text-gold: var(--p-gold-400); /* 8.4:1 contrast on #111B2B (WCAG AAA) */
+  --text-link: var(--p-gold-400);
+  --text-link-hover: var(--p-gold-300);
+
+  /* Brand & Editorial Accents */
+  --brand-primary: var(--p-gold-400);
+  --brand-primary-hover: var(--p-gold-300);
+  --brand-primary-active: var(--p-gold-500);
+  --brand-primary-tint: rgba(212, 175, 106, 0.12);
+  --brand-primary-border: rgba(212, 175, 106, 0.34);
+
+  --brand-gold: var(--p-gold-400);
+  --brand-gold-hairline: rgba(212, 175, 106, 0.45);
+  --brand-gold-tint: rgba(212, 175, 106, 0.12);
+  --brand-gold-border: rgba(212, 175, 106, 0.34);
+
+  /* Structural Borders & Editorial Rules */
+  --border-subtle: #1A263A;
+  --border-default: var(--p-midnight-600);
+  --border-strong: var(--p-midnight-500);
+  --border-focus: var(--p-gold-400);
+  --rule-editorial: var(--p-gold-400);
+
+  /* Semantic Status Tokens (Dark Command) */
+  --status-ok-fg: var(--p-emerald-400);
+  --status-ok-bg: rgba(34, 160, 107, 0.14);
+  --status-ok-border: rgba(79, 209, 148, 0.32);
+  --status-ok-dot: var(--p-emerald-400);
+
+  --status-warn-fg: var(--p-ochre-400);
+  --status-warn-bg: rgba(217, 154, 43, 0.14);
+  --status-warn-border: rgba(234, 179, 84, 0.34);
+  --status-warn-dot: var(--p-ochre-400);
+
+  --status-err-fg: var(--p-crimson-400);
+  --status-err-bg: rgba(220, 68, 76, 0.15);
+  --status-err-border: rgba(240, 113, 120, 0.34);
+  --status-err-dot: var(--p-crimson-400);
+
+  --status-info-fg: var(--p-teal-400);
+  --status-info-bg: rgba(43, 156, 180, 0.14);
+  --status-info-border: rgba(94, 194, 214, 0.32);
+  --status-info-dot: var(--p-teal-400);
+
+  /* Architectural Shadows & Focus */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.36);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.48);
+  --shadow-drawer: 10px 0 36px rgba(0, 0, 0, 0.6);
+  --focus-ring: 0 0 0 2px var(--p-midnight-950), 0 0 0 4px var(--p-gold-400);
+
+  /* Browser Surfaces */
+  --selection-bg: rgba(212, 175, 106, 0.28);
+  --selection-fg: var(--p-ivory-100);
+  --scrollbar-track: var(--p-midnight-950);
+  --scrollbar-thumb: var(--p-midnight-600);
+  --scrollbar-thumb-hover: var(--p-midnight-500);
+
+  /* Layer 3: Component Overrides — Dark Command */
+  /* Sidebar */
+  --sidebar-bg: var(--p-midnight-850);
+  --sidebar-border: var(--p-midnight-600);
+  --sidebar-masthead-bg: var(--p-midnight-950);
+  --sidebar-masthead-text: var(--p-ivory-100);
+  --sidebar-masthead-sub: var(--p-slate-400);
+  --sidebar-masthead-rule: var(--p-gold-400);
+  --sidebar-item-text: var(--p-ivory-200);
+  --sidebar-item-icon: var(--p-slate-400);
+  --sidebar-item-bg-hover: var(--p-midnight-750);
+  --sidebar-item-bg-active: rgba(212, 175, 106, 0.12);
+  --sidebar-item-text-active: var(--p-ivory-100);
+  --sidebar-item-icon-active: var(--p-gold-400);
+  --sidebar-item-accent: var(--p-gold-400);
+  --sidebar-widget-bg: var(--p-midnight-800);
+  --sidebar-widget-border: var(--p-midnight-600);
+  --sidebar-footer-bg: var(--p-midnight-900);
+  --sidebar-badge-bg: var(--p-midnight-750);
+  --sidebar-badge-text: var(--p-slate-400);
+  --sidebar-switch-bg: var(--p-midnight-950);
+  --sidebar-switch-active-bg: var(--p-midnight-750);
+  --sidebar-switch-active-text: var(--p-gold-400);
+
+  /* Topbar */
+  --topbar-bg: rgba(14, 23, 38, 0.94);
+  --topbar-border: var(--p-midnight-600);
+  --topbar-text: var(--p-ivory-100);
+  --topbar-shadow: 0 1px 0 var(--p-midnight-600);
+
+  /* Cards & KPI Tiles */
+  --card-bg: var(--p-midnight-800);
+  --card-border: var(--p-midnight-600);
+  --card-header-border: #1A263A;
+  --kpi-bg: var(--p-midnight-800);
+  --kpi-border: var(--p-midnight-600);
+  --kpi-top-rule: var(--p-gold-400);
+  --kpi-accent-rule: var(--p-gold-400);
+
+  /* Buttons */
+  --btn-default-bg: var(--p-midnight-750);
+  --btn-default-bg-hover: var(--p-midnight-700);
+  --btn-default-bg-active: var(--p-midnight-600);
+  --btn-default-border: var(--p-midnight-500);
+  --btn-default-text: var(--p-ivory-100);
+
+  --btn-primary-bg: var(--p-gold-400);
+  --btn-primary-bg-hover: var(--p-gold-300);
+  --btn-primary-bg-active: var(--p-gold-500);
+  --btn-primary-border: var(--p-gold-400);
+  --btn-primary-text: var(--p-midnight-950); /* 9.2:1 WCAG AAA */
+
+  --btn-secondary-bg: #1A3A4A;
+  --btn-secondary-bg-hover: #214B5F;
+  --btn-secondary-border: rgba(94, 194, 214, 0.36);
+  --btn-secondary-text: #DDF4F8;
+
+  --btn-gold-bg: rgba(212, 175, 106, 0.14);
+  --btn-gold-bg-hover: rgba(212, 175, 106, 0.22);
+  --btn-gold-border: rgba(212, 175, 106, 0.44);
+  --btn-gold-text: var(--p-gold-400);
+
+  --btn-danger-bg: rgba(220, 68, 76, 0.12);
+  --btn-danger-bg-hover: rgba(220, 68, 76, 0.22);
+  --btn-danger-border: rgba(240, 113, 120, 0.42);
+  --btn-danger-text: var(--p-crimson-400);
+
+  /* Tables */
+  --table-header-bg: var(--p-midnight-900);
+  --table-header-text: var(--p-slate-400);
+  --table-border: #1A263A;
+  --table-border-header: var(--p-midnight-600);
+  --table-row-hover: var(--p-midnight-750);
+  --table-row-selected: rgba(212, 175, 106, 0.10);
+
+  /* Pills & Tags */
+  --pill-bg: var(--p-midnight-750);
+  --pill-border: var(--p-midnight-600);
+  --pill-text: var(--p-ivory-200);
+
+  --tag-bg: var(--p-midnight-750);
+  --tag-border: var(--p-midnight-500);
+  --tag-text: var(--p-ivory-200);
+
+  /* Inputs & Form Controls */
+  --input-bg: var(--p-midnight-900);
+  --input-bg-disabled: var(--p-midnight-950);
+  --input-border: var(--p-midnight-600);
+  --input-border-hover: var(--p-midnight-500);
+  --input-border-focus: var(--p-gold-400);
+  --input-text: var(--p-ivory-100);
+  --input-placeholder: #6B7D96;
+
+  --chip-bg: var(--p-midnight-900);
+  --chip-border: var(--p-midnight-600);
+  --chip-text: var(--p-ivory-200);
+  --chip-active-bg: rgba(212, 175, 106, 0.14);
+  --chip-active-border: var(--p-gold-400);
+  --chip-active-text: var(--p-gold-400);
+
+  /* Email Preview Stage (Preserves Paper Light Mat Inside Dark Shell) */
+  --preview-mat-bg: var(--p-midnight-950);
+  --preview-frame-bg: var(--p-white);
+  --preview-frame-border: var(--p-midnight-500);
+  --preview-frame-shadow: var(--shadow-md);
+
+  /* Drawers, Banners, Toast & Log Terminal */
+  --drawer-bg: var(--p-midnight-750);
+  --drawer-border: var(--p-gold-400);
+  --drawer-accent: var(--p-gold-400);
+
+  --banner-running-bg: rgba(94, 194, 214, 0.12);
+  --banner-running-border: rgba(94, 194, 214, 0.34);
+  --banner-running-text: var(--p-teal-400);
+
+  --toast-bg: var(--p-midnight-750);
+  --toast-border: var(--p-gold-400);
+  --toast-text: var(--p-ivory-100);
+
+  --log-bg: #070C15;
+  --log-border: var(--p-midnight-600);
+  --log-text: #C9D8EB;
+}
+
+/* --------------------------------------------------------------------------
+   BROWSER SURFACES & ACCESSIBLE BASELINE UTILITIES
+   -------------------------------------------------------------------------- */
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-fg);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--brand-primary);
+}
+
+a {
+  color: var(--text-link);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--text-link-hover);
+}
+
+/* Subtle Institutional Scrollbars (Chromium / WebKit + Firefox) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* --------------------------------------------------------------------------
+   UTILITY TYPOGRAPHY & EDITORIAL STRUCTURAL RULES
+   -------------------------------------------------------------------------- */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.tnum,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.editorial-masthead {
+  font-family: var(--font-serif);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-editorial);
+  line-height: var(--leading-tight);
+}
+
+.workspace-heading {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wide);
+  line-height: var(--leading-tight);
+  color: var(--text-primary);
+}
+
+.card-heading {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-snug);
+  color: var(--text-primary);
+}
+
+.meta-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  color: var(--text-muted);
+}
+
+.text-muted {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.text-gold {
+  color: var(--text-gold);
+}
+
+.hairline-rule {
+  border: 0;
+  border-top: 1px solid var(--border-default);
+}
+
+.editorial-double-rule {
+  border-top: 2px solid var(--rule-editorial);
+  border-bottom: 1px solid var(--brand-gold-hairline);
+  height: 5px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

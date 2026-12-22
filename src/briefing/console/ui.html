@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日邸报 · 轻量化采编控制台</title>
+<script>
+  (function () {
+    try { var t = localStorage.getItem('briefing_theme'); } catch (e) { var t = null; }
+    document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+  })();
+</script>
+<link rel="stylesheet" href="/static/tokens.css">
+<link rel="stylesheet" href="/static/layout.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+
+<div class="stale-server-banner" style="padding:14px 18px;margin:12px;border:2px solid #b4232c;background:#fdf0f1;color:#7f1d1d;font-family:sans-serif;font-size:14px;line-height:1.6;">
+  <strong>静态样式资源未加载（检测到旧版控制台进程仍在占用当前端口）：</strong>请关闭旧的控制台终端窗口，重新运行 <code>启动控制台.cmd</code> 后按 <code>Ctrl+F5</code> 刷新本页。
+</div>
+
+<div class="app-shell">
+  <div id="sidebarScrim" class="sidebar-scrim" aria-hidden="true"></div>
+
+  <!-- FIXED INSTITUTIONAL SIDEBAR (244px) -->
+  <aside id="appSidebar" class="app-sidebar" aria-label="控制台主导航">
+    <div class="sidebar-masthead">
+      <div class="sidebar-masthead-inner">
+        <div class="brand-emblem-box">
+          <img src="/static/brand/emblem.png" alt="今日邸报" width="36" height="36" onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;">
+          <span class="brand-emblem-fallback" hidden>邸</span>
+        </div>
+        <div class="brand-titles">
+          <h1 id="topPubName" class="editorial-masthead">今日邸报</h1>
+          <div class="brand-kicker">RESEARCH &amp; BRIEFING DESK</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="主工作区">
+      <div class="sidebar-nav-label">采编工作区</div>
+      <button type="button" class="active" data-tab="dashboard" aria-current="page">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+          <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+          <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+        </svg>
+        <span>总览与图文预览</span>
+      </button>
+      <button type="button" data-tab="curator">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 6h11"></path>
+          <path d="M9 12h11"></path>
+          <path d="M9 18h11"></path>
+          <path d="M4 6l1 1 2-2"></path>
+          <path d="M4 12l1 1 2-2"></path>
+          <path d="M4 18l1 1 2-2"></path>
+        </svg>
+        <span>信息选择与精编</span>
+      </button>
+      <button type="button" data-tab="sources">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M3.6 9h16.8"></path>
+          <path d="M3.6 15h16.8"></path>
+          <path d="M12 3a14.5 14.5 0 0 0 0 18"></path>
+          <path d="M12 3a14.5 14.5 0 0 1 0 18"></path>
+        </svg>
+        <span>内容与信源调控</span>
+      </button>
+      <button type="button" data-tab="agent">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
+          <path d="m15 5 4 4"></path>
+        </svg>
+        <span>发信智能体与个性化</span>
+      </button>
+      <button type="button" data-tab="integrations">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="8" cy="15" r="4"></circle>
+          <path d="M10.85 12.15 19 4"></path>
+          <path d="m18 5 2 2"></path>
+          <path d="m15 8 2 2"></path>
+        </svg>
+        <span>API、邮箱与订阅者</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-sched-wrap">
+      <button type="button" id="sidebarSchedCard" class="sidebar-sched-card" title="点击定位到定时发信配置">
+        <div class="sched-status-row">
+          <span id="sidebarSchedDot" class="status-dot" aria-hidden="true"></span>
+          <span id="sidebarSchedStatus">定时调度检查中</span>
+        </div>
+        <div id="sidebarSchedCountdown" class="sidebar-sched-countdown tnum">可随时手动出刊</div>
+      </button>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="theme-switch" role="group" aria-label="界面主题切换">
+        <button type="button" data-theme-value="light" aria-pressed="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <span>浅色报刊</span>
+        </button>
+        <button type="button" data-theme-value="dark" aria-pressed="false">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span>深色指挥</span>
+        </button>
+      </div>
+      <div class="loopback-badge" title="服务仅监听本机回环地址，DPAPI 凭据本地加密隔离">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
+          <path d="M9 12l2 2 4-4"></path>
+        </svg>
+        <span>127.0.0.1 · 仅本机回环</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE COLUMN -->
+  <div class="app-main-col">
+    <!-- STICKY TOP STATUS RAIL (54px) -->
+    <header class="top-rail">
+      <div class="top-rail-left">
+        <button type="button" id="sidebarToggleBtn" class="sidebar-toggle-btn" aria-label="切换导航栏" aria-expanded="false" aria-controls="appSidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </button>
+        <h2 id="activeWorkspaceTitle" class="workspace-title">总览与图文预览</h2>
+        <span class="pill tnum" id="pillDate">日期加载中...</span>
+      </div>
+      <div class="status-pills">
+        <span class="pill pill-status" id="pillLlm">LLM: 检查中</span>
+        <span class="pill pill-status" id="pillSmtp">SMTP: 检查中</span>
+        <span class="pill pill-status tnum" id="pillSched">定时: 检查中</span>
+        <span class="pill pill-status" id="pillMode">模式: 检查中</span>
+        <button type="button" id="btnTopRefresh" class="btn sm btn-top-refresh" title="刷新控制台状态">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+            <polyline points="21 3 21 9 15 9"></polyline>
+          </svg>
+          <span class="btn-label">刷新</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace-stage">
+      <div id="jobBanner" class="job-banner" role="status" aria-live="polite">
+        <div>
+          <strong id="jobTitle">后台任务运行中</strong>
+          <span id="jobDetail" class="job-banner-detail"></span>
+        </div>
+        <div class="job-banner-elapsed tnum" id="jobElapsed"></div>
+      </div>
+
+      <!-- TAB 1: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-panel active">
+        <div class="grid-3 kpi-strip">
+          <div class="kpi">
+            <div class="label">今日生产阶段</div>
+            <div class="val" id="kpiStage">-</div>
+            <div class="sub tnum" id="kpiNewsCount">-</div>
+          </div>
+          <div class="kpi kpi-gold">
+            <div class="label">今日真实花费</div>
+            <div class="val tnum" id="kpiCost">-</div>
+            <div class="sub tnum" id="kpiCalls">- 次调用</div>
+          </div>
+          <div class="kpi">
+            <div class="label">当前激活收件人</div>
+            <div class="val tnum" id="kpiRecip">-</div>
+            <div class="sub" id="kpiTestMode">-</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>一键采编与投递操作</span>
+            <span class="muted tnum" id="lastAccStatus"></span>
+          </h2>
+          <div class="btn-row">
+            <button type="button" class="btn primary" onclick="startJob('generate_acceptance', {force:false})">生成今日图文日报</button>
+            <button type="button" class="btn" onclick="startJob('generate_acceptance', {force:true})">强制重抓并重生成</button>
+            <button type="button" class="btn secondary" onclick="startJob('send_acceptance', {reset_acceptance:true})">验收试发（测试邮箱）</button>
+            <button type="button" class="btn danger" id="btnProdSend" onclick="confirmProductionSend()">正式群发给全部激活收件人</button>
+            <button type="button" class="btn" onclick="refreshState()">刷新状态</button>
+          </div>
+          <div class="muted card-note">
+            保护机制：<code>test_mode=true</code> 时自动禁用正式群发；验收试发使用独立 <code>:acceptance</code> 账本，绝不清理历史归档。
+          </div>
+          <div id="dashLogs" class="log-box hidden-pane"></div>
+        </div>
+
+        <div id="scheduleCard" class="card">
+          <h2>
+            <span>定时自动出刊与发信（双引擎：控制台心跳 + Windows 计划任务）</span>
+            <span class="muted tnum" id="schedCountdown">未开启定时</span>
+          </h2>
+          <div class="grid-4">
+            <div class="field field-check-offset">
+              <label class="inline-check"><input type="checkbox" id="schedEnabled"> 启用定时自动出刊与发信</label>
+            </div>
+            <div class="field"><label for="schedProdTime">自动采编时间 (HH:MM)</label><input type="time" id="schedProdTime" class="tnum" value="06:40"></div>
+            <div class="field"><label for="schedDelivTime">定时发信时间 (HH:MM)</label><input type="time" id="schedDelivTime" class="tnum" value="07:30"></div>
+            <div class="field"><label for="schedRetryUntil">补发截止时间 (HH:MM)</label><input type="time" id="schedRetryUntil" class="tnum" value="10:00"></div>
+          </div>
+          <div class="field">
+            <label>生效星期（工作日 / 全周自选）</label>
+            <div class="weekday-bar" id="schedWeekdaysBar">
+              <label class="weekday-chip"><input type="checkbox" value="mon" checked> 周一</label>
+              <label class="weekday-chip"><input type="checkbox" value="tue" checked> 周二</label>
+              <label class="weekday-chip"><input type="checkbox" value="wed" checked> 周三</label>
+              <label class="weekday-chip"><input type="checkbox" value="thu" checked> 周四</label>
+              <label class="weekday-chip"><input type="checkbox" value="fri" checked> 周五</label>
+              <label class="weekday-chip"><input type="checkbox" value="sat" checked> 周六</label>
+              <label class="weekday-chip"><input type="checkbox" value="sun" checked> 周日</label>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn primary" onclick="saveSchedule(false)">保存定时配置</button>
+            <button type="button" class="btn secondary" onclick="saveSchedule(true)">保存并同步 Windows 计划任务</button>
+            <span class="muted" id="schedHint">双引擎共享文件锁与 SQLite 幂等回执，永不重复发信；关闭控制台后仍可由 Windows 计划任务准点投递。</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>旗舰图文日报实时预览（支持点对点视角与 9 语种切换）</span>
+            <div class="preview-toolbar">
+              <select id="previewDaySelect" class="compact-select tnum" aria-label="预览日期" onchange="loadPreviewFrame()"></select>
+              <select id="previewRecipientSelect" class="compact-select max-w-recip" aria-label="预览收件人视角" onchange="loadPreviewFrame()"></select>
+              <select id="previewLangSelect" class="compact-select" aria-label="预览语种" onchange="loadPreviewFrame()">
+                <option value="">遵循收件人语种</option>
+              </select>
+              <label class="inline-check" title="不勾选时 0 费用秒切版面语种；勾选后调用缓存翻译正文">
+                <input type="checkbox" id="previewTranslateToggle" onchange="loadPreviewFrame()"> 翻译正文
+              </label>
+              <div class="viewport-switch" role="group" aria-label="预览视口宽度切换">
+                <button type="button" class="active" data-preview-viewport="desktop" aria-pressed="true" title="桌面全宽预览">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                  </svg>
+                  <span>桌面</span>
+                </button>
+                <button type="button" data-preview-viewport="mobile" aria-pressed="false" title="移动端 414px 预览">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="6" y="2" width="12" height="20" rx="2"></rect>
+                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                  </svg>
+                  <span>移动 414px</span>
+                </button>
+              </div>
+              <button type="button" class="btn sm" onclick="loadPreviewFrame()">刷新预览</button>
+            </div>
+          </h2>
+          <div class="preview-stage">
+            <iframe id="previewFrame" class="preview-frame" title="图文日报预览"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CURATOR -->
+      <section id="tab-curator" class="tab-panel">
+        <div class="card">
+          <h2>自动筛选偏好规则（无人值守定时跑自动生效）</h2>
+          <div class="grid-3">
+            <div class="field">
+              <label for="prefBoost">重点加权关键词（逗号或换行分隔，优先入选）</label>
+              <textarea id="prefBoost" class="compact" placeholder="例如：人形机器人, 具身智能, 工业互联网, 芯片"></textarea>
+            </div>
+            <div class="field">
+              <label for="prefBlock">屏蔽词黑名单（命中标题或链接则直接过滤）</label>
+              <textarea id="prefBlock" class="compact" placeholder="例如：招聘, 广告, 活动预告"></textarea>
+            </div>
+            <div class="field">
+              <label for="prefFreshness">候选新鲜度窗口（小时）</label>
+              <input type="number" id="prefFreshness" class="tnum" min="12" max="168" value="72">
+              <div class="mt-12">
+                <button type="button" class="btn primary" onclick="savePreferences()">保存筛选偏好</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>今日一手候选池（交互精编）</span>
+            <div class="btn-row">
+              <button type="button" class="btn secondary" onclick="startJob('fetch_candidates', {})">抓取最新候选池</button>
+              <button type="button" class="btn sm" onclick="loadCandidates()">刷新列表</button>
+              <button type="button" class="btn sm" onclick="selectTopNCandidates(10)">快选前 10 条</button>
+              <button type="button" class="btn sm" onclick="clearCandidateSelection()">清空勾选</button>
+              <button type="button" class="btn primary" onclick="generateFromCurated()">按已勾选生成图文日报 (<span id="curatedCount" class="tnum">0</span>)</button>
+            </div>
+          </h2>
+          <div class="btn-row mb-10">
+            <input type="text" id="candSearch" class="w-search" placeholder="搜索标题、来源或关键词..." oninput="renderCandidatesTable()">
+            <select id="candTagFilter" class="compact-select" aria-label="按栏目筛选" onchange="renderCandidatesTable()">
+              <option value="">全部栏目</option>
+              <option value="ai">科技、AI 与前沿 (ai)</option>
+              <option value="mechanical">机械行业 (mechanical)</option>
+              <option value="robotics">机器人与具身智能 (robotics)</option>
+              <option value="macro">宏观与监管 (macro)</option>
+              <option value="work">工作相关行业 (work)</option>
+              <option value="sharing">大佬与技术分享 (sharing)</option>
+            </select>
+            <span class="muted">提示：人工勾选生成会自动按您勾选的篇数适配字数区间，同时严格保留逐字引文与无乱码红线。</span>
+          </div>
+          <div class="table-scroll tall">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th class="col-w-check">选</th>
+                  <th class="col-w-src">来源</th>
+                  <th class="col-w-tags">栏目</th>
+                  <th>标题与链接</th>
+                  <th class="col-w-date">发布日期</th>
+                </tr>
+              </thead>
+              <tbody id="candTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SOURCES & POLICY -->
+      <section id="tab-sources" class="tab-panel">
+        <div class="card">
+          <h2>动态领域与专属增刊管理（保留报纸核心头版 + 自由拓展任意行业领域）</h2>
+          <div class="muted mb-10">
+            <strong>头版核心 (core)</strong> 面向全部读者保留报纸共同底色；<strong>专属增刊 (supplement)</strong> 默认关闭不消耗 Token，开启后仅按收件人侧写定向装配，单期边际成本近乎为 0。
+          </div>
+          <div class="table-scroll mb-14">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>启用</th>
+                  <th>领域 ID / 名称</th>
+                  <th>版面层级</th>
+                  <th>最低条数</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="domainsTbody"></tbody>
+            </table>
+          </div>
+          <h3>新增自定义领域</h3>
+          <div class="grid-4">
+            <div class="field"><label for="newDomId">领域 ID（英文短名，如 finance / aero）</label><input type="text" id="newDomId" placeholder="例如：aerospace"></div>
+            <div class="field"><label for="newDomZh">中文名称</label><input type="text" id="newDomZh" placeholder="例如：航空航天与低空经济"></div>
+            <div class="field"><label for="newDomEn">英文名称（可选）</label><input type="text" id="newDomEn" placeholder="Aerospace &amp; Low-Altitude"></div>
+            <div class="field">
+              <label for="newDomTier">层级 / 主题色 / 最低条数</label>
+              <div class="inline-group">
+                <select id="newDomTier" class="flex-1">
+                  <option value="supplement">专属增刊 (supplement)</option>
+                  <option value="core">头版核心 (core)</option>
+                </select>
+                <input type="color" id="newDomColor" class="color-input-sm" value="#165b6b" aria-label="领域标识色">
+                <input type="number" id="newDomMin" class="w-num-sm tnum" min="0" max="6" value="1" aria-label="最低条数">
+              </div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn primary" onclick="addDomain()">添加自定义领域</button>
+            <span class="muted">提示：添加新领域后，可在下方新增对应领域的 HTTPS 一手信源并填入相同的领域 ID 标签。</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>内容容量与栏目配额调控</h2>
+          <div class="grid-4">
+            <div class="field"><label for="polNewsMin">最少条数 (news_min)</label><input type="number" id="polNewsMin" class="tnum" min="3" max="20"></div>
+            <div class="field"><label for="polNewsMax">最多条数 (news_max)</label><input type="number" id="polNewsMax" class="tnum" min="5" max="25"></div>
+            <div class="field"><label for="polCharsMin">正文下限字符</label><input type="number" id="polCharsMin" class="tnum" step="100"></div>
+            <div class="field"><label for="polCharsMax">正文上限字符</label><input type="number" id="polCharsMax" class="tnum" step="100"></div>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label for="polMinutes">目标阅读时长（分钟）</label><input type="number" id="polMinutes" class="tnum" min="5" max="60"></div>
+            <div class="field"><label for="polCharsTarget">目标正文字符</label><input type="number" id="polCharsTarget" class="tnum" step="100"></div>
+            <div class="field field-check-offset">
+              <label class="inline-check"><input type="checkbox" id="polEnableImages"> 启用官方一手图文配图（CID 邮件内嵌）</label>
+            </div>
+          </div>
+          <h3>各栏目最低保障条数</h3>
+          <div class="grid-3" id="sectionQuotaInputs"></div>
+          <div class="btn-row mt-12">
+            <button type="button" class="btn primary" onclick="savePolicy()">保存内容调控配置</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>新增自定义 HTTPS 一手信源</h2>
+          <div class="grid-4">
+            <div class="field"><label for="newSrcId">信源 ID（英文短名，留空自动生成）</label><input type="text" id="newSrcId" placeholder="例如：mit_robotics"></div>
+            <div class="field"><label for="newSrcIdent">发布机构名称</label><input type="text" id="newSrcIdent" placeholder="例如：MIT CSAIL"></div>
+            <div class="field"><label for="newSrcUrl">HTTPS 地址（RSS/Atom/JSON/列表页）</label><input type="url" id="newSrcUrl" placeholder="https://example.com/feed.xml"></div>
+            <div class="field"><label for="newSrcTags">栏目标签（逗号分隔）</label><input type="text" id="newSrcTags" placeholder="robotics, ai"></div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn primary" onclick="addSource()">添加并自动加入白名单</button>
+            <button type="button" class="btn secondary" onclick="startJob('probe_sources', {})">全量探测全部启用信源</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>已配置信源列表（近 7 天健康度与刊发统计）</h2>
+          <div class="table-scroll">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>启用</th>
+                  <th>ID / 机构</th>
+                  <th>栏目</th>
+                  <th>入口 URL</th>
+                  <th>近7天健康/产出</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="sourcesTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: AGENT & PERSONA -->
+      <section id="tab-agent" class="tab-panel">
+        <div class="card">
+          <h2>发信智能体个性化（默认预设 / 自定义）</h2>
+          <div class="grid-3">
+            <div class="field">
+              <label for="agMode">智能体配置模式</label>
+              <select id="agMode" onchange="onAgentModeChange()">
+                <option value="default">默认预设（今日邸报默认风格）</option>
+                <option value="custom">完全自定义模式</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="agEditionMode">刊物模式（个人版 / 商业订阅版）</label>
+              <select id="agEditionMode">
+                <option value="personal">个人版（含称呼、本地待办、城市天气）</option>
+                <option value="commercial">商业订阅版（面向公开订阅者，无隐私模块）</option>
+              </select>
+            </div>
+            <div class="field"><label for="agPubName">刊物名称</label><input type="text" id="agPubName" oninput="updateThemeMiniPreview()"></div>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label for="agDefaultLang">全局默认语种（9 种语言支持，含俄/法/德/拉丁文）</label><select id="agDefaultLang"></select></div>
+            <div class="field"><label for="agSalutation">读者称呼（个人版）</label><input type="text" id="agSalutation" placeholder="读者"></div>
+            <div class="field field-check-offset">
+              <div class="check-inline-row">
+                <label class="inline-check"><input type="checkbox" id="agEnableTodo"> 挂载本地待办</label>
+                <label class="inline-check"><input type="checkbox" id="agEnableWeather"> 挂载天气卡片</label>
+              </div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="agAccent">邮件主题强调色（点击色卡或自由取色）</label>
+              <div class="color-row">
+                <input type="color" id="agAccentPicker" value="#b88a44" aria-label="邮件强调色取色器" oninput="syncColorFromPicker('accent')">
+                <input type="text" id="agAccent" class="font-mono" placeholder="#b88a44" oninput="syncColorFromText('accent')">
+              </div>
+              <div class="swatch-bar" id="accentSwatches"></div>
+            </div>
+            <div class="field">
+              <label for="agHeader">报头主背景色（点击色卡或自由取色）</label>
+              <div class="color-row">
+                <input type="color" id="agHeaderPicker" value="#12243b" aria-label="报头主背景色取色器" oninput="syncColorFromPicker('header')">
+                <input type="text" id="agHeader" class="font-mono" placeholder="#12243b" oninput="syncColorFromText('header')">
+              </div>
+              <div class="swatch-bar" id="headerSwatches"></div>
+            </div>
+          </div>
+          <div id="themeMiniPreview" class="theme-mini-preview">
+            <div class="theme-mini-left">
+              <div class="theme-mini-emblem">
+                <img src="/static/brand/emblem.png" alt="" width="28" height="28" onerror="this.hidden=true;">
+              </div>
+              <div>
+                <div class="theme-mini-kicker">DAILY BRIEFING · DOUBLE-RULE MASTHEAD</div>
+                <div id="themePreviewTitle" class="theme-mini-title">今日邸报</div>
+              </div>
+            </div>
+            <span id="themePreviewBadge" class="theme-mini-badge">强调色徽标</span>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label for="agOpenTone">自定义开篇口吻补充（可选）</label><input type="text" id="agOpenTone" placeholder="例如：像早间财经主播一样简洁沉稳，先报天气再点题"></div>
+            <div class="field"><label for="agCloseTone">自定义收束口吻补充（可选）</label><input type="text" id="agCloseTone" placeholder="例如：鼓励专注核心任务，简短有力"></div>
+          </div>
+          <div class="field"><label for="agCommFooter">商业订阅版页脚声明</label><input type="text" id="agCommFooter"></div>
+
+          <h3>天气城市定位（支持任意城市经纬度，保存自动同步 Open-Meteo 坐标）</h3>
+          <div class="grid-4">
+            <div class="field">
+              <label for="cityPresetSelect">快捷城市切换</label>
+              <select id="cityPresetSelect" onchange="applyCityPreset()"><option value="">-- 选择快捷城市 --</option></select>
+            </div>
+            <div class="field"><label for="locCityName">城市简称</label><input type="text" id="locCityName" placeholder="北京 / 上海 / 深圳"></div>
+            <div class="field"><label for="locLabel">定位锚点标签</label><input type="text" id="locLabel" placeholder="上海市区"></div>
+            <div class="field"><label for="locLatLon">纬度 / 经度（逗号分隔）</label><input type="text" id="locLatLon" class="font-mono tnum" placeholder="39.9042, 116.4074"></div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn primary" onclick="saveAgentProfile()">保存智能体与天气配置</button>
+            <button type="button" class="btn" onclick="resetAgentDefault()">一键恢复默认预设</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2>发信智能体提示词</h2>
+            <textarea id="promptEditor" class="code" aria-label="发信智能体提示词"></textarea>
+            <div class="btn-row mt-10">
+              <button type="button" class="btn primary" onclick="savePrompt()">保存发信智能体提示词</button>
+              <button type="button" class="btn secondary" onclick="startReplayFromPrompt()">沙盒 A/B 回放验证</button>
+            </div>
+          </div>
+          <div class="card">
+            <h2>
+              <span>本机私密待办（点对点严格隔离，永不外发外部模型）</span>
+              <div class="btn-row">
+                <select id="todoRecipientSelect" class="compact-select max-w-recip" aria-label="切换待办所属收件人" onchange="loadTodoItems()"></select>
+                <button type="button" class="btn sm" onclick="setTodoDateOffset(0)">今天</button>
+                <button type="button" class="btn sm" onclick="setTodoDateOffset(1)">明天</button>
+                <input type="date" id="todoDateInput" class="compact-date tnum" aria-label="选择待办日期" onchange="loadTodoItems()">
+                <button type="button" class="btn sm" id="btnTodoRawToggle" onclick="toggleTodoRawMode()">源码模式</button>
+              </div>
+            </h2>
+            <div id="todoVisualPane">
+              <div class="todo-add-row">
+                <input type="text" id="todoNewText" placeholder="输入一条待办事项，按回车快速添加..." onkeydown="if(event.key==='Enter'){event.preventDefault();addTodoItem();}">
+                <select id="todoNewTag" class="w-todo-tag" aria-label="待办优先级标签">
+                  <option value="今日必须">今日必须</option>
+                  <option value="下一步行动" selected>下一步行动</option>
+                  <option value="等待他人">等待他人</option>
+                  <option value="逾期与风险">逾期与风险</option>
+                </select>
+                <button type="button" class="btn primary" onclick="addTodoItem()">添加</button>
+              </div>
+              <div id="todoList" class="todo-list"></div>
+              <div class="muted mt-8">当前存储：<code id="todoFilePath">inbox/todo.md</code> · 不同收件人待办分文件隔离，绝不串发、绝不发送给任何外部大模型。</div>
+            </div>
+            <div id="todoRawPane" class="hidden-pane">
+              <textarea id="todoEditor" class="code" aria-label="原始待办 Markdown"></textarea>
+              <div class="btn-row mt-10">
+                <button type="button" class="btn primary" onclick="saveTodoRaw()">保存原始 Markdown</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: INTEGRATIONS, SUBSCRIBERS & EVOLUTION -->
+      <section id="tab-integrations" class="tab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <h2>大模型 API 配置（DPAPI 加密，不回显明文）</h2>
+            <div class="field">
+              <label for="llmPresetSelect">快捷服务商预填</label>
+              <select id="llmPresetSelect" onchange="applyLlmPreset()">
+                <option value="">-- 保持当前 --</option>
+                <option value="deepseek">DeepSeek V3 (deepseek-chat, ~¥0.12/期)</option>
+                <option value="qwen">通义千问 DashScope (qwen-plus)</option>
+                <option value="gemini">Google Gemini 兼容端点 (gemini-2.5-flash)</option>
+                <option value="zhipu">智谱 GLM (glm-4-plus)</option>
+              </select>
+            </div>
+            <div class="field"><label for="llmBaseUrl">Base URL (OpenAI 兼容)</label><input type="url" id="llmBaseUrl" class="font-mono"></div>
+            <div class="grid-3">
+              <div class="field"><label for="llmFastModel">筛选模型 (fast)</label><input type="text" id="llmFastModel" class="font-mono"></div>
+              <div class="field"><label for="llmWriterModel">撰稿模型 (writer)</label><input type="text" id="llmWriterModel" class="font-mono"></div>
+              <div class="field"><label for="llmAuditorModel">审阅模型 (auditor)</label><input type="text" id="llmAuditorModel" class="font-mono"></div>
+            </div>
+            <div class="field">
+              <label for="llmApiKey">新 API Key（留空表示保留已加密密钥 · 当前：<span id="llmKeyStatus" class="font-mono">-</span>）</label>
+              <input type="password" id="llmApiKey" autocomplete="off" placeholder="输入新 Key 将直接以 Windows DPAPI 加密保存">
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn primary" onclick="saveLlmConfig()">保存大模型配置</button>
+              <button type="button" class="btn secondary" onclick="testLlm()">测试大模型连通</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>发件邮箱 SMTP 与投递安全配置</h2>
+            <div class="field">
+              <label for="smtpPresetSelect">常见邮箱快捷预填</label>
+              <select id="smtpPresetSelect" onchange="applySmtpPreset()">
+                <option value="">-- 保持当前 --</option>
+                <option value="qq">QQ 邮箱 (smtp.qq.com:465 SSL)</option>
+                <option value="163">网易 163 (smtp.163.com:465 SSL)</option>
+                <option value="aliyun">阿里企业邮 (smtp.qiye.aliyun.com:465 SSL)</option>
+                <option value="exmail">腾讯企业邮 (smtp.exmail.qq.com:465 SSL)</option>
+                <option value="gmail">Gmail (smtp.gmail.com:587 STARTTLS)</option>
+              </select>
+            </div>
+            <div class="grid-3">
+              <div class="field"><label for="smtpHost">SMTP 主机</label><input type="text" id="smtpHost" class="font-mono"></div>
+              <div class="field"><label for="smtpPort">端口</label><input type="number" id="smtpPort" class="tnum"></div>
+              <div class="field">
+                <label for="smtpSecurity">加密方式</label>
+                <select id="smtpSecurity"><option value="ssl">SSL</option><option value="starttls">STARTTLS</option></select>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label for="smtpSender">发件邮箱</label><input type="email" id="smtpSender"></div>
+              <div class="field"><label for="smtpFromName">发件人显示名</label><input type="text" id="smtpFromName"></div>
+            </div>
+            <div class="field">
+              <label for="smtpAuthCode">新邮箱授权码/密码（留空保留现密 · 当前：<span id="smtpKeyStatus" class="font-mono">-</span>）</label>
+              <input type="password" id="smtpAuthCode" autocomplete="off" placeholder="输入新授权码将加密保存并清除旧鉴权锁">
+            </div>
+            <div class="field">
+              <label for="smtpRecipients">固定收件邮箱（逗号或换行分隔）</label>
+              <textarea id="smtpRecipients" class="compact font-mono"></textarea>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="smtpRecipMode">正式投递收件人来源</label>
+                <select id="smtpRecipMode">
+                  <option value="static">仅固定收件邮箱</option>
+                  <option value="subscribers">仅 SQLite 激活订阅者</option>
+                  <option value="both">固定邮箱 + SQLite 激活订阅者</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="smtpWebhook">异常告警 Webhook（可选 HTTPS）</label>
+                <input type="url" id="smtpWebhook" placeholder="https://open.feishu.cn/...">
+              </div>
+            </div>
+            <div class="field">
+              <label class="inline-check"><input type="checkbox" id="smtpTestMode"> 开启测试保护模式（test_mode=true，阻止正式群发）</label>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn primary" onclick="saveSmtpConfig()">保存邮箱配置</button>
+              <input type="email" id="probeTargetEmail" class="w-probe" placeholder="探针测试收件邮箱">
+              <button type="button" class="btn secondary" onclick="testSmtp()">发探针测试邮件</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>订阅者管理（SQLite subscribers 表，商用分发直连）</span>
+            <div class="btn-row">
+              <a class="btn sm" href="/api/subscribers/export">导出 CSV</a>
+            </div>
+          </h2>
+          <div class="grid-4 mb-10">
+            <div class="field"><label for="subEmail">订阅者邮箱</label><input type="email" id="subEmail" placeholder="reader@example.com"></div>
+            <div class="field"><label for="subName">称呼/备注</label><input type="text" id="subName" placeholder="张三"></div>
+            <div class="field"><label for="subEdition">版本归属</label><select id="subEdition"><option value="commercial">commercial</option><option value="personal">personal</option></select></div>
+            <div class="field">
+              <label for="subTier">等级 / 状态</label>
+              <div class="inline-group">
+                <select id="subTier" class="flex-1"><option value="free">free</option><option value="pro">pro</option><option value="vip">vip</option></select>
+                <button type="button" class="btn primary" onclick="addSubscriber()">保存订阅者</button>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="subCsvInput">批量导入（每行一个邮箱，或标准 CSV 含 email,name,tier,edition）</label>
+            <div class="csv-import-row">
+              <textarea id="subCsvInput" class="compact font-mono" placeholder="alice@example.com&#10;bob@example.com"></textarea>
+              <button type="button" class="btn secondary" onclick="importSubscribers()">批量导入</button>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>邮箱 / 来源</th>
+                  <th>称呼 / 角色</th>
+                  <th>语种与侧写摘要</th>
+                  <th>版本 / 状态</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="subTbody"></tbody>
+            </table>
+          </div>
+
+          <div id="profileDrawer" class="profile-drawer">
+            <div class="profile-drawer-header">
+              <span>点对点收件人侧写与独立内容定制：<strong id="profTitleEmail" class="font-mono">-</strong></span>
+              <button type="button" class="btn sm" onclick="closeProfileDrawer()">收起</button>
+            </div>
+            <input type="hidden" id="profEmail">
+            <div class="grid-4">
+              <div class="field"><label for="profSalutation">专属称呼（邮件开篇）</label><input type="text" id="profSalutation" placeholder="如：王总 / 张工 / 读者"></div>
+              <div class="field"><label for="profRole">职业/身份角色</label><input type="text" id="profRole" placeholder="如：半导体研发总监 / 宏观测评师"></div>
+              <div class="field"><label for="profLang">收件语种（9 语种按需翻译缓存）</label><select id="profLang"></select></div>
+              <div class="field">
+                <label for="profStyle">阅读风格 / 最多条数</label>
+                <div class="inline-group">
+                  <select id="profStyle" class="flex-1"><option value="full">完整精读 (full)</option><option value="brief">极速摘要 (brief)</option></select>
+                  <input type="number" id="profMaxItems" class="w-num-sm tnum" min="3" max="25" value="14" aria-label="最多条数">
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label>订阅增刊与关注领域（头版核心默认全部保留，此处勾选此人专属增刊/重点关注领域）</label>
+              <div id="profDomainChecks" class="domain-checks"></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label for="profBoost">此人重点加权关键词（命中则自动置前，逗号分隔）</label><input type="text" id="profBoost" placeholder="例如：光刻机, HBM, 储能"></div>
+              <div class="field"><label for="profBlock">此人屏蔽关键词（仅对此人过滤，不影响他人）</label><input type="text" id="profBlock" placeholder="例如：招聘, 活动"></div>
+            </div>
+            <div class="grid-3">
+              <div class="field">
+                <label for="profCityPreset">专属天气城市（留空沿用全局城市）</label>
+                <select id="profCityPreset" onchange="applyProfCityPreset()"><option value="">-- 沿用全局城市 --</option></select>
+              </div>
+              <div class="field"><label for="profCityName">专属城市简称</label><input type="text" id="profCityName" placeholder="如：上海 / 深圳 / 北京"></div>
+              <div class="field"><label for="profLatLon">专属经纬度（逗号分隔）</label><input type="text" id="profLatLon" class="font-mono tnum" placeholder="31.2304, 121.4737"></div>
+            </div>
+            <div class="field">
+              <label for="profNote">个人关注背景说明（开启 AI 专属解读时提供上下文，绝不包含私密待办）</label>
+              <input type="text" id="profNote" placeholder="例如：重点关注国产工业机器人上游伺服电机供应链与欧洲关税政策">
+            </div>
+            <div class="btn-row mb-12">
+              <label class="inline-check"><input type="checkbox" id="profEnableTodo"> 挂载此人专属私密待办</label>
+              <label class="inline-check"><input type="checkbox" id="profEnableWeather"> 挂载天气卡片</label>
+              <label class="inline-check"><input type="checkbox" id="profAiPersonalize"> 启用 AI 专属开篇导语与「与你的关系」解读（约 ¥0.005/人，按日缓存）</label>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn primary" onclick="saveRecipientProfile()">保存此人点对点侧写</button>
+              <button type="button" class="btn secondary" onclick="jumpToRecipientTodo()">
+                <span>编辑此人专属待办</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+              <button type="button" class="btn" onclick="jumpToRecipientPreview()">
+                <span>预览此人今日邮件</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>
+              受控自迭代体检面板
+              <span class="redline-notice">红线文件 gate.py / mailer.py / store.py 永久锁定</span>
+            </span>
+            <div class="btn-row">
+              <button type="button" class="btn secondary" onclick="loadWeeklyReview()">运行近 7 天体检报告 (0 成本)</button>
+              <button type="button" class="btn primary" onclick="startReplayFromPrompt()">运行今日沙盒 A/B 回放 (~¥0.09)</button>
+            </div>
+          </h2>
+          <div id="reviewBox" class="muted">点击“运行近 7 天体检报告”查看近期单期花费、信源健康度、空栏与优化建议。</div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

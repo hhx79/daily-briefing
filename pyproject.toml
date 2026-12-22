@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "daily-briefing"
+version = "5.0.0"
+description = "Zero-dependency Python 3.12 multilingual illustrated daily intelligence briefing and personalized newsletter publishing platform."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+    { name = "hhx79" },
+    { name = "M0t1sO-0" },
+]
+requires-python = ">=3.12"
+dependencies = []
+keywords = [
+    "newsletter",
+    "daily-briefing",
+    "editorial-engine",
+    "multilingual",
+    "smtp",
+    "zero-dependency",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Communications :: Email",
+    "Topic :: Internet :: WWW/HTTP",
+]
+
+[project.scripts]
+daily-briefing = "briefing.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

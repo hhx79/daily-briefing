@@ -1,0 +1,29 @@
+# Credentials & local secrets
+.env
+*.dpapi
+
+# Local runtime state & databases
+state/
+cache/
+logs/
+briefings/
+previews/
+reports/
+experiments/
+inbox/todos/
+
+# Python caches & build outputs
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+.venv/
+venv/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

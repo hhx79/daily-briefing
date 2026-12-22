@@ -1,0 +1,208 @@
+{
+  "publication_name": "今日邸报",
+  "timezone": "Asia/Shanghai",
+  "default_language": "zh-CN",
+  "mode": "personal",
+  "effective_from": "2025-01-01",
+  "reading_minutes": 25,
+  "body_chars_min": 7000,
+  "body_chars_max": 8750,
+  "body_chars_target": 7900,
+  "news_min": 10,
+  "news_max": 14,
+  "usual_news_min": 10,
+  "usual_news_max": 12,
+  "sections": {
+    "ai": 2,
+    "mechanical": 2,
+    "robotics": 2,
+    "macro": 1,
+    "work": 1,
+    "sharing": 1
+  },
+  "section_headings": {
+    "ai": "科技、AI 与前沿",
+    "mechanical": "机械行业",
+    "robotics": "机器人与具身智能",
+    "macro": "宏观与监管",
+    "work": "工作相关行业",
+    "sharing": "业内大佬、高赞博客与推文"
+  },
+  "domains": [
+    {
+      "id": "ai",
+      "enabled": true,
+      "tier": "core",
+      "min_items": 2,
+      "accent": "#0f6b6e",
+      "tint": "#e8f4f4",
+      "names": {
+        "zh-CN": "科技、AI 与前沿",
+        "en": "Tech, AI & Frontier",
+        "la": "Ars Technica et Intellegentia Artificialis"
+      }
+    },
+    {
+      "id": "mechanical",
+      "enabled": true,
+      "tier": "core",
+      "min_items": 2,
+      "accent": "#2b5876",
+      "tint": "#eaf1f6",
+      "names": {
+        "zh-CN": "机械行业",
+        "en": "Machinery & Industrial",
+        "la": "Machinae et Industria"
+      }
+    },
+    {
+      "id": "robotics",
+      "enabled": true,
+      "tier": "core",
+      "min_items": 2,
+      "accent": "#474999",
+      "tint": "#eeeffa",
+      "names": {
+        "zh-CN": "机器人与具身智能",
+        "en": "Robotics & Embodied AI",
+        "la": "Automata et Intellegentia Corporalis"
+      }
+    },
+    {
+      "id": "macro",
+      "enabled": true,
+      "tier": "core",
+      "min_items": 1,
+      "accent": "#a43b2c",
+      "tint": "#faece9",
+      "names": {
+        "zh-CN": "宏观与监管",
+        "en": "Macro & Regulation",
+        "la": "Res Publicae et Oeconomia"
+      }
+    },
+    {
+      "id": "work",
+      "enabled": true,
+      "tier": "core",
+      "min_items": 1,
+      "accent": "#945e1a",
+      "tint": "#faf3e6",
+      "names": {
+        "zh-CN": "工作相关行业",
+        "en": "Enterprise & Workplace",
+        "la": "Negotia et Opera"
+      }
+    },
+    {
+      "id": "sharing",
+      "enabled": true,
+      "tier": "core",
+      "min_items": 1,
+      "accent": "#6b3c70",
+      "tint": "#f4ebf6",
+      "names": {
+        "zh-CN": "业内大佬、高赞博客与推文",
+        "en": "Practitioner Blogs & Notes",
+        "la": "Commentarii Peritorum"
+      }
+    },
+    {
+      "id": "semi",
+      "enabled": false,
+      "tier": "supplement",
+      "min_items": 1,
+      "accent": "#1e4e79",
+      "tint": "#e9f0f8",
+      "names": {
+        "zh-CN": "半导体与芯片",
+        "en": "Semiconductors & Silicon",
+        "la": "Semiconductores et Silicium"
+      }
+    },
+    {
+      "id": "energy",
+      "enabled": false,
+      "tier": "supplement",
+      "min_items": 1,
+      "accent": "#1f7a4c",
+      "tint": "#e7f5ee",
+      "names": {
+        "zh-CN": "新能源与电力气候",
+        "en": "Energy, Grid & Climate",
+        "la": "Energia et Clima"
+      }
+    },
+    {
+      "id": "bio",
+      "enabled": false,
+      "tier": "supplement",
+      "min_items": 1,
+      "accent": "#0d7377",
+      "tint": "#e6f5f5",
+      "names": {
+        "zh-CN": "生物医药与生命科学",
+        "en": "Biotech & Life Sciences",
+        "la": "Medicina et Scientia Vitae"
+      }
+    },
+    {
+      "id": "business",
+      "enabled": false,
+      "tier": "supplement",
+      "min_items": 1,
+      "accent": "#8c3b4a",
+      "tint": "#f8ecef",
+      "names": {
+        "zh-CN": "全球财经与央行动态",
+        "en": "Global Finance & Markets",
+        "la": "Res Pecuniariae et Mercatus"
+      }
+    }
+  ],
+  "date_overrides": {},
+  "preferences": {
+    "boost_keywords": [],
+    "block_keywords": [],
+    "freshness_hours": 72,
+    "enable_images": true
+  },
+  "agent_profile": {
+    "mode": "default",
+    "theme_accent": "#b88a44",
+    "theme_header": "#12243b",
+    "opening_tone": "",
+    "closing_tone": ""
+  },
+  "personal_overlay": {
+    "enabled": true,
+    "salutation": "读者",
+    "salutation_min": 2,
+    "salutation_max": 4,
+    "enable_local_todo": true,
+    "enable_weather": true,
+    "location": {
+      "city_name": "北京",
+      "label": "北京市区",
+      "address": "",
+      "city": "北京市",
+      "latitude": 39.9042,
+      "longitude": 116.4074,
+      "mode": "city_reference",
+      "district_hint": "以设定坐标为定位锚点，不声称是站点实测数据"
+    }
+  },
+  "commercial_overlay": {
+    "enabled": false,
+    "footer_note": "本刊基于公开一手信源编撰，事实与分析分离标注。",
+    "unsubscribe_url_template": ""
+  },
+  "editorial_pipeline": {
+    "max_selected_candidates": 28,
+    "article_max_chars_for_llm": 6500,
+    "draft_batch_size": 3,
+    "max_parallel_batches": 4,
+    "max_repair_rounds": 2,
+    "semantic_audit": "off"
+  }
+}

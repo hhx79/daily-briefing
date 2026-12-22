@@ -1,0 +1,59 @@
+{
+  "provider": "openai_compatible",
+  "base_url": "https://api.deepseek.com/v1",
+  "api_key_env": "BRIEFING_LLM_API_KEY",
+  "api_key_dpapi_file": "llm_api_key.dpapi",
+  "timeout_seconds": 120,
+  "max_retries": 2,
+  "usd_to_cny": 7.25,
+  "models": {
+    "fast": {
+      "model": "deepseek-chat",
+      "temperature": 0.1,
+      "max_tokens": 2500,
+      "json_mode": true,
+      "extra_body": {},
+      "price_per_1m_input_usd": 0.27,
+      "price_per_1m_cached_input_usd": 0.07,
+      "price_per_1m_output_usd": 1.10
+    },
+    "writer": {
+      "model": "deepseek-chat",
+      "temperature": 0.25,
+      "max_tokens": 6000,
+      "json_mode": true,
+      "extra_body": {},
+      "price_per_1m_input_usd": 0.27,
+      "price_per_1m_cached_input_usd": 0.07,
+      "price_per_1m_output_usd": 1.10
+    },
+    "auditor": {
+      "model": "deepseek-chat",
+      "temperature": 0.0,
+      "max_tokens": 2500,
+      "json_mode": true,
+      "extra_body": {},
+      "price_per_1m_input_usd": 0.27,
+      "price_per_1m_cached_input_usd": 0.07,
+      "price_per_1m_output_usd": 1.10
+    }
+  },
+  "presets_reference": {
+    "deepseek_v3": {
+      "base_url": "https://api.deepseek.com/v1",
+      "model": "deepseek-chat"
+    },
+    "qwen_dashscope": {
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "model": "qwen-plus"
+    },
+    "gemini_openai_compat": {
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "model": "gemini-2.5-flash"
+    },
+    "zhipu_glm": {
+      "base_url": "https://open.bigmodel.cn/api/paas/v4",
+      "model": "glm-4-plus"
+    }
+  }
+}

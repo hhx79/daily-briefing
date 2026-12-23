@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "daily-briefing"
-version = "5.0.0"
-description = "Zero-dependency Python 3.12 multilingual illustrated daily intelligence briefing and personalized newsletter publishing platform."
+version = "1.0.0"
+description = "今日邸报多语种智能采编分发系统 V1.0 — Zero-dependency Python 3.12 multilingual illustrated daily briefing and personalized newsletter distribution system."
 readme = "README.md"
 license = { file = "LICENSE" }
 authors = [

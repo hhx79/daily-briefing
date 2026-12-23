@@ -1,7 +1,8 @@
-# 今日邸报（Daily Briefing）v5.0
+# 今日邸报多语种智能采编分发系统 V1.0（Daily Briefing）
 
-**零第三方依赖的纯 Python 3.12 多语种图文日报采编与点对点个性化分发平台**
+**基于 Python 3.12 标准库的零第三方依赖多语种图文简报采编与个性化分发系统**
 
+[![Version: V1.0](https://img.shields.io/badge/Version-V1.0-12243B.svg)](#)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-12243B.svg)](https://www.python.org/)
 [![Dependencies: Zero](https://img.shields.io/badge/Dependencies-Zero-B88A44.svg)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-146C43.svg)](LICENSE)
@@ -133,7 +134,9 @@ BRIEFING_SMTP_CODE=your-smtp-auth-code
 
 ---
 
-## 六、作者与开源许可
+## 六、著作权与开源许可
 
-- **作者 / 维护者**：[@hhx79](https://github.com/hhx79)、[@M0t1sO-0](https://github.com/M0t1sO-0)
-- **开源协议**：本项目采用 [MIT License](LICENSE) 开源发布。详细软件架构与操作说明请参阅 [docs/SOFTWARE_MANUAL.md](docs/SOFTWARE_MANUAL.md)。
+- **软件全称与版本**：今日邸报多语种智能采编分发系统 V1.0
+- **共同作者 / 维护者**：[@hhx79](https://github.com/hhx79)、[@M0t1sO-0](https://github.com/M0t1sO-0)
+- **开发完成日期**：2026-12-22 ｜ **首次公开发表日期**：2026-12-23
+- **开源协议**：本项目采用 [MIT License](LICENSE) 开源发布，详见 [NOTICE](NOTICE) 权属声明及 [docs/SOFTWARE_MANUAL.md](docs/SOFTWARE_MANUAL.md)。开源许可不代表著作权人放弃软件著作权。
